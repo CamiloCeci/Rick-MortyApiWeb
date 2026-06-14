@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick & Morty Web API Test | Registro</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Rick & Morty api web test</div>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn-icon theme-toggle-circle" aria-label="Cambiar tema">
+                <img id="theme-icon" class="btn-theme-img" src="../assets/moon-svgrepo-com.svg" alt="Modo Oscuro">
+            </button>
+        </div>
+    </header>
+
+    <main class="container-auth">
+        <section class="auth-card">
+            <h2>Crear Cuenta Nueva</h2>
+            <p class="auth-instruction">Completa tus datos para registrarte en el sistema.</p>
+            
+            <form id="register-page-form">
+                <div class="form-group">
+                    <label for="reg-username">Nombre de Usuario</label>
+                    <input type="text" id="reg-username" placeholder="Ej: rick_sanchez" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Foto de Perfil</label>
+                    <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+                        <img id="reg-avatar-preview" src="https://picsum.photos/100" alt="Vista previa del avatar" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-color);">
+                        <div style="flex-grow: 1;">
+                            <input type="file" id="reg-avatar-file" accept="image/*" style="font-size: 0.85rem;">
+                        </div>
+                    </div>
+                    <p style="margin: 0.3rem 0; font-size: 0.8rem; color: var(--text-muted); text-align: center;">— O —</p>
+                    <input type="text" id="reg-avatar-url" placeholder="Pegar URL de imagen externa (https://...)">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('reg-password')">
+                            <img class="icon-eye-img" src="../assets/eye-svgrepo-com.svg" alt="Mostrar contraseña">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-confirm-password">Confirmar Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="reg-confirm-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword('reg-confirm-password')">
+                            <img class="icon-eye-img" src="../assets/eye-svgrepo-com.svg" alt="Mostrar contraseña">
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="auth-links">
+                    <a href="../index.html">¿Ya tienes cuenta? Inicia Sesión</a>
+                </div>
+
+                <button type="submit" class="btn-primary">Ingresar al Sistema</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div id="network-status" class="status-online">🟢 Online</div>
+            <p>&copy; 2026 Rick & Morty Web API test ucab</p>
+        </div>
+    </footer>
+
+    <script src="../js/global.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

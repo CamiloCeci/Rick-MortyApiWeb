@@ -1,0 +1,1013 @@
+/* Variables de Entorno del Sistema */
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #333333;
+    --text-muted: #666666;
+    --card-bg: #ffffff;
+    --border-color: #dddddd;
+    --primary-color: #0070f3;
+    --primary-hover: #0051a8;
+    --status-online: #2e7d32;
+    --status-offline: #d32f2f;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --card-bg: #1e1e1e;
+    --border-color: #333333;
+    --primary-color: #38bdf8;
+    --primary-hover: #0ea5e9;
+}
+
+/* Estilos de Estructura General */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Header Adaptable */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+/* Contenedor de Autenticación */
+.container-auth {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.auth-card {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.auth-card h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.auth-instruction {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Formularios */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+/* Wrapper para Ocultar/Mostrar Clave */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+/* Enlaces del Login */
+.auth-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+}
+
+.auth-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.btn-primary {
+    display: block;             /* Fuerza al enlace a comportarse como un bloque completo */
+    width: 100%;                /* Ocupa todo el ancho disponible del contenedor de la tarjeta */
+    max-width: 100%;            /* Previene desbordamientos inesperados */
+    box-sizing: border-box;     /* Garantiza que el padding no rompa las dimensiones del ancho */
+    padding: 0.75rem;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    
+    /* SOLUCIÓN AL ENLACE <a> */
+    text-decoration: none;      /* Elimina por completo la línea inferior/subrayado */
+    text-align: center;         /* Centra el texto perfectamente de forma horizontal */
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    color: #ffffff;             /* Garantiza la persistencia del color de texto en hover */
+    text-decoration: none;      /* Evita que reaparezca el subrayado al posar el cursor */
+}
+
+/* Footer Soportado */
+footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Estados de Red */
+#network-status {
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+}
+
+.status-online {
+    color: var(--status-online);
+    background-color: rgba(46, 125, 50, 0.1);
+}
+
+.status-offline {
+    color: var(--status-offline);
+    background-color: rgba(211, 47, 47, 0.1);
+}
+
+/* Adaptabilidad para Dispositivos Móviles (Responsivo) */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 1rem;
+    }
+    .auth-card {
+        padding: 1.5rem;
+    }
+    .auth-links {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+}
+
+/* Invierte el color del SVG en Modo Oscuro si tu icono base es oscuro */
+[data-theme="dark"] .toggle-password img {
+    filter: invert(1);
+}
+
+/* ==========================================================================
+   NUEVOS ESTILOS PARA INTERACTUIBILIDAD E ICONOS (INDEX.HTML)
+   ========================================================================== */
+
+/* Clases de Control de Tamaño Extraídas del HTML */
+.btn-theme-img {
+    width: 24px;
+    height: 24px;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.icon-eye-img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Círculo Azul alrededor del botón de Modo Claro / Oscuro */
+.theme-toggle-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: rgba(0, 112, 243, 0.1); /* Azul sutil en Modo Claro */
+    border: 2px solid var(--primary-color);
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto Hover para el Botón de Modo Claro / Oscuro */
+.theme-toggle-circle:hover {
+    background-color: rgba(0, 112, 243, 0.25);
+    transform: scale(1.08);
+    box-shadow: 0 0 8px rgba(0, 112, 243, 0.4);
+}
+
+/* Efecto Hover para el Botón del Ojo */
+.toggle-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.toggle-password:hover .icon-eye-img {
+    transform: scale(1.15);
+    opacity: 0.8;
+}
+
+/* Inversión Estricta del Icono del Sol en Modo Oscuro */
+[data-theme="dark"] .btn-theme-img {
+    filter: invert(1) brightness(2); /* Garantiza que el SVG del Sol se renderice blanco puro */
+}
+
+/* Ajuste Opcional para el Círculo Azul en Modo Oscuro (Usa el celeste/azul oscuro del tema) */
+[data-theme="dark"] .theme-toggle-circle {
+    background-color: rgba(56, 189, 248, 0.15);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .theme-toggle-circle:hover {
+    background-color: rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+/* Ajuste del filtro del Ojo en Modo Oscuro si tu archivo SVG base es negro */
+[data-theme="dark"] .icon-eye-img {
+    filter: invert(1);
+}
+
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS PARA LA PANTALLA DE REGISTRO RESPONSIVE
+   ========================================================================== */
+
+.avatar-source-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.or-separator {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.file-upload-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Ocultar el input nativo feo de subida de archivos */
+.file-upload-wrapper input[type="file"] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.btn-secondary-file {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px dashed var(--primary-color);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.file-upload-wrapper:hover .btn-secondary-file {
+    background-color: rgba(0, 112, 243, 0.05);
+}
+
+.error-text-span {
+    color: var(--status-offline);
+    font-size: 0.8rem;
+    margin: 5px 0 0 0;
+    font-weight: 500;
+}
+
+/* Media Query para asegurar la interactuabilidad Responsive en pantallas móviles */
+@media (max-width: 480px) {
+    .avatar-source-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .or-separator {
+        text-align: center;
+        margin: 2px 0;
+    }
+
+    .btn-secondary-file {
+        width: 100%;
+        display: block;
+    }
+}
+
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS DEL DASHBOARD INTERACTIVO (RESPONSIVE)
+   ========================================================================== */
+
+.dashboard-container {
+    flex: 1;
+    padding: 2rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Contenedor del Perfil de Usuario en el Header */
+.profile-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 1rem;
+}
+
+.user-avatar-nav {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+}
+
+.user-name-nav {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+/* Barra de Herramientas Horizontal (FLEX DE DOS POSICIONES + BUSCADOR) */
+.toolbar-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    background-color: var(--card-bg);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.nav-tabs-container {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.tab-btn {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+.search-container {
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+/* Diseño de Tablas Robustas y Accesibles */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto; /* Permite scroll horizontal suave si la pantalla es muy chica */
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+th, td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    cursor: pointer;
+    user-select: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+th:hover {
+    background-color: var(--border-color);
+}
+
+/* Celda con Foto del Personaje */
+.cell-profile-flex {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cell-profile-flex img {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Badges y Botones */
+.badge-code {
+    background-color: rgba(0, 112, 243, 0.1);
+    color: var(--primary-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.btn-action-edit {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--primary-color);
+    background: none;
+    color: var(--primary-color);
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-action-edit:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.txt-center {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES - RESPONSIVIDAD DEL PANEL (MOBILE FIRST / ADAPTATIVO)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .toolbar-wrapper {
+        flex-direction: column; /* Pasa de horizontal a vertical en móviles */
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .search-container {
+        max-width: 100%; /* El buscador toma todo el ancho */
+    }
+
+    .profile-container .user-name-nav {
+        display: none; /* Oculta el nombre de usuario en pantallas muy pequeñas */
+    }
+    
+    th, td {
+        padding: 0.75rem; /* Compacta el espaciado de celdas */
+        font-size: 0.85rem;
+    }
+}
+
+/* ==========================================================================
+   AJUSTES DEL NAVBAR, TABLAS Y PAGINACIÓN (DASHBOARD)
+   ========================================================================== */
+
+/* Contenedor de acciones alineado */
+.navbar .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* El profile display agrupa la foto, texto y logout en línea */
+.profile-display {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Imagen de perfil circular */
+.profile-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+/* Estilo profesional para el Botón de Cerrar Sesión */
+.btn-logout {
+    background-color: #dc3545; /* Rojo elegante */
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-logout:hover {
+    background-color: #bd2130;
+}
+
+.btn-logout:active {
+    transform: scale(0.97);
+}
+
+/* Criterio de ordenamiento activo (Borde azul nítido sin alterar el tamaño de celda) */
+th.th-sort-active {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+    background-color: rgba(0, 112, 243, 0.05);
+}
+
+/* Contenedor y botón de "Cargar más" */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.btn-load-more {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.--load-more:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Contenedor de la barra de búsqueda */
+.toolbar {
+    display: flex;
+    justify-content: center;
+    margin: 1.5rem 0;
+    width: 100%;
+}
+
+/* Envoltura interna para posicionar la lupa */
+.search-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* El input elíptico moderno */
+.search-wrapper input[type="text"] {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.6rem; /* Espaciado extra a la izquierda para la lupa */
+    font-size: 0.95rem;
+    border: 2px solid var(--border-color);
+    border-radius: 24px; /* Forma de píldora elíptica */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+}
+
+/* Efecto de foco iluminado */
+.search-wrapper input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(0, 112, 243, 0.2);
+    background-color: var(--card-bg);
+}
+
+/* Inyección del icono de la lupa por pseudo-elemento */
+.search-wrapper::before {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    background-image: url('../assets/loupe-search-svgrepo-com.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    transition: opacity 0.25s ease;
+}
+
+.search-wrapper:focus-within::before {
+    opacity: 1;
+}
+
+/* Tratamiento de color del icono para el Modo Oscuro */
+[data-theme="dark"] .search-wrapper::before {
+    filter: invert(1) brightness(1.8); /* Transforma la lupa oscura a un tono blanco limpio */
+}
+
+/* Asegurar adaptabilidad responsive en dispositivos móviles */
+@media (max-width: 680px) {
+    .toolbar-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    .search-wrapper {
+        max-width: 100%;
+    }
+}
+
+/* Estilos para los botones inferiores "Ver otros" y "Ver todos" */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.btn-secondary {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: rgba(0, 112, 243, 0.05);
+    transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* --- ESTILOS DEL MODAL DE DETALLES --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: table; /* Reemplazo seguro para centrado vertical y horizontal */
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+.modal-cell {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    padding: 1rem;
+}
+
+.modal-card {
+    display: inline-block;
+    text-align: left;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 650px;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close-x {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.modal-close-x:hover {
+    color: var(--text-color);
+}
+
+/* Estructura Layout de Detalle de Personaje (Simulación de Flex con Tablas) */
+.detail-layout-table {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 1.5rem 0;
+    margin-top: 1rem;
+}
+
+.detail-avatar-column {
+    display: table-cell;
+    width: 200px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.detail-info-column {
+    display: table-cell;
+    vertical-align: top;
+}
+
+/* Estilos de previsualización y edición de fotos */
+.detail-preview-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.avatar-edit-options {
+    margin-top: 0.5rem;
+}
+
+/* Inputs en modo lectura vs modo edición */
+.form-control-detail {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 0.8rem;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-control-detail:disabled {
+    border-color: transparent;
+    background-color: transparent;
+    padding-left: 0;
+    cursor: default;
+    font-weight: bold;
+}
+
+/* Botones de acción */
+.modal-footer-actions {
+    margin-top: 1.5rem;
+    text-align: right;
+    display: block;
+}
+
+.btn-edit-trigger {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-edit-trigger:hover {
+    background-color: rgba(0, 112, 243, 0.1);
+}
+
+/* ==========================================================================
+   CORRECCIONES DE MODO OSCURO (ICONO EDITAR Y SELECTS)
+   ========================================================================== */
+
+/* Tratamiento de color reactivo para el icono SVG de edición */
+.icon-edit-svg {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+    transition: filter 0.3s ease;
+}
+
+/* Cuando el sistema esté en modo oscuro, invertimos el color a blanco */
+[data-theme="dark"] .icon-edit-svg {
+    filter: invert(1) brightness(1.8);
+}
+
+/* Corrección de visibilidad para elementos Select y sus opciones */
+.form-control-detail option {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+/* Forzar estilos limpios en elementos select activos/enfocados */
+.form-control-detail:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+/* ==========================================================================
+   DISEÑO RESPONSIVE ADAPTABLE PARA PANTALLAS INFERIORES A 715PX
+   ========================================================================== */
+@media screen and (max-width: 715px) {
+    
+    /* 1. Ajustes del contenedor principal y buscador */
+    .dashboard-container {
+        padding: 1rem;
+    }
+
+    .toolbar-wrapper {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+
+    .toolbar {
+        width: 100%;
+    }
+
+    .search-wrapper {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    /* 2. Transformación de la tabla rígida a formato Bloques/Tarjetas */
+    table, 
+    thead, 
+    tbody, 
+    th, 
+    td, 
+    tr {
+        display: block !important; /* Forzamos el comportamiento de bloque */
+    }
+
+    /* Ocultar las cabeceras originales de la tabla de forma accesible */
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    /* Cada fila ahora será una tarjeta independiente */
+    tr {
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        margin-bottom: 1.25rem;
+        padding: 0.75rem 1rem;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    /* Cada celda se apilará verticalmente */
+    td {
+        border: none !important;
+        padding: 0.6rem 0 !important;
+        position: relative;
+        text-align: right; /* Alinea los valores a la derecha */
+        font-size: 0.95rem;
+        min-height: 24px; /* Evita colapsos si la celda está vacía */
+    }
+
+    /* Espaciado intermedio para separar visualmente las líneas */
+    td:not(:last-child) {
+        border-bottom: 1px dashed var(--border-color) !important;
+    }
+
+    /* Inyectar etiquetas automáticas a la izquierda del dato */
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        text-align: left;
+        font-weight: bold;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+
+    /* Ajustar las imágenes de los personajes dentro de la tarjeta móvil */
+    td img {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    /* El contenedor de acciones toma todo el ancho */
+    td:last-child {
+        text-align: center;
+        margin-top: 0.5rem;
+        padding-top: 0.75rem !important;
+    }
+
+    /* Hacemos que el botón "Ver" ocupe todo el ancho disponible para facilitar el touch */
+    td:last-child .btn-logout {
+        width: 100%;
+        display: block;
+        box-sizing: border-box;
+        padding: 0.6rem;
+    }
+}

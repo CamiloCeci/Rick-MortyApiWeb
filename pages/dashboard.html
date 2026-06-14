@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick & Morty System | Panel Principal</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Rick & Morty api web test</div>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn-icon theme-toggle-circle" aria-label="Cambiar tema">
+                <img id="theme-icon" class="btn-theme-img" src="../assets/moon-svgrepo-com.svg" alt="Modo Oscuro">
+            </button>
+            
+            <div id="profile-display" class="profile-display"></div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <div class="toolbar-wrapper">
+            <div class="nav-tabs-container">
+                <button id="btn-characters" class="tab-btn active" onclick="switchTab('characters')">Personajes</button>
+                <button id="btn-episodes" class="tab-btn" onclick="switchTab('episodes')">Episodios</button>
+            </div>
+            
+            <div class="search-wrapper">
+                <input type="text" id="global-search" placeholder="Buscar personaje por nombre...">
+            </div>
+        </div>
+
+        <section id="view-characters" class="view-section">
+            <div class="table-responsive">
+                <table id="table-characters">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('table-characters', 0)">ID ↕</th>
+                            <th>Foto</th>
+                            <th onclick="sortTable('table-characters', 2)">Nombre ↕</th>
+                            <th onclick="sortTable('table-characters', 3)">Especie ↕</th>
+                            <th onclick="sortTable('table-characters', 4)">Género ↕</th>
+                            <th onclick="sortTable('table-characters', 5)">Tipo ↕</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-characters"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination-container">
+                <button id="btn-load-more" class="btn-secondary">Ver otros</button>
+            </div>
+        </section>
+
+        <section id="view-episodes" class="view-section" style="display: none;">
+            <div class="table-responsive">
+                <table id="table-episodes">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('table-episodes', 0)">ID ↕</th>
+                            <th onclick="sortTable('table-episodes', 1)">Nombre ↕</th>
+                            <th onclick="sortTable('table-episodes', 2)">Emisión ↕</th>
+                            <th onclick="sortTable('table-episodes', 3)">Código ↕</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-episodes"></tbody>
+                </table>
+            </div>
+
+            <div class="pagination-container">
+                <button id="btn-load-more-episodes" class="btn-secondary">Ver otros</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div id="network-status" class="status-online">🟢 Online</div>
+            <p>&copy; 2026 Rick & Morty Web API test ucab</p>
+        </div>
+    </footer>
+
+    <div id="detail-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <button id="modal-close-btn" class="modal-close-x" onclick="closeModal()">&times;</button>
+            <div id="modal-content-body">
+                </div>
+        </div>
+    </div>
+    
+    <script src="../js/global.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>
