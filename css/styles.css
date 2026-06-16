@@ -911,11 +911,11 @@ th.th-sort-active {
 }
 
 /* ==========================================================================
-   DISEÑO RESPONSIVE ADAPTABLE PARA PANTALLAS INFERIORES A 715PX
+   SISTEMA RESPONSIVO UNIFICADO (PANTALLAS INFERIORES A 715PX)
    ========================================================================== */
 @media screen and (max-width: 715px) {
     
-    /* 1. Ajustes del contenedor principal y buscador */
+    /* 1. Ajustes del contenedor principal y barra de herramientas */
     .dashboard-container {
         padding: 1rem;
     }
@@ -935,24 +935,17 @@ th.th-sort-active {
         width: 100%;
     }
 
-    /* 2. Transformación de la tabla rígida a formato Bloques/Tarjetas */
-    table, 
-    thead, 
-    tbody, 
-    th, 
-    td, 
-    tr {
-        display: block !important; /* Forzamos el comportamiento de bloque */
+    /* 2. Transformación de Tablas rígidas a formato Tarjetas/Bloques */
+    table, thead, tbody, th, td, tr {
+        display: block !important;
     }
 
-    /* Ocultar las cabeceras originales de la tabla de forma accesible */
     thead tr {
         position: absolute;
         top: -9999px;
         left: -9999px;
     }
 
-    /* Cada fila ahora será una tarjeta independiente */
     tr {
         background-color: var(--card-bg);
         border: 1px solid var(--border-color);
@@ -962,22 +955,19 @@ th.th-sort-active {
         box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
 
-    /* Cada celda se apilará verticalmente */
     td {
         border: none !important;
         padding: 0.6rem 0 !important;
         position: relative;
-        text-align: right; /* Alinea los valores a la derecha */
+        text-align: right;
         font-size: 0.95rem;
-        min-height: 24px; /* Evita colapsos si la celda está vacía */
+        min-height: 24px;
     }
 
-    /* Espaciado intermedio para separar visualmente las líneas */
     td:not(:last-child) {
         border-bottom: 1px dashed var(--border-color) !important;
     }
 
-    /* Inyectar etiquetas automáticas a la izquierda del dato */
     td::before {
         content: attr(data-label);
         position: absolute;
@@ -990,24 +980,150 @@ th.th-sort-active {
         font-size: 0.8rem;
     }
 
-    /* Ajustar las imágenes de los personajes dentro de la tarjeta móvil */
-    td img {
-        display: inline-block;
-        vertical-align: middle;
+    /* Ocultar el texto "ACCIONES" encimado en la tabla de personajes */
+    td[data-label="Acciones"]::before {
+        content: none !important;
     }
 
-    /* El contenedor de acciones toma todo el ancho */
     td:last-child {
         text-align: center;
         margin-top: 0.5rem;
         padding-top: 0.75rem !important;
     }
 
-    /* Hacemos que el botón "Ver" ocupe todo el ancho disponible para facilitar el touch */
-    td:last-child .btn-logout {
-        width: 100%;
-        display: block;
+    td:last-child .btn-logout,
+    td:last-child button {
+        width: 100% !important;
+        display: block !important;
         box-sizing: border-box;
-        padding: 0.6rem;
+        padding: 0.6rem !important;
+    }
+
+    td img {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       3. SOLUCIÓN AL MODAL: REESTRUCTURACIÓN COMPLETA SIN SCROLL
+       ========================================================================== */
+    
+    /* Ajuste de la tarjeta base del modal para celulares */
+    .modal-card {
+        width: 92% !important;
+        max-width: 340px !important;
+        padding: 0.85rem 1rem !important;
+        max-height: 94vh !important; /* Aprovecha el alto de la pantalla sin desbordar */
+        overflow-y: auto !important;   /* Scroll preventivo sólo si el dispositivo es diminuto */
+        margin: 10px auto !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Forzar diseño vertical (Imagen arriba, Info abajo) */
+    .detail-layout-table {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+    }
+
+    /* Columna de la Foto adaptada */
+    .detail-avatar-column {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    /* Reducir dimensiones de la imagen para liberar espacio vertical crítico */
+    .detail-preview-img {
+        width: 100px !important;
+        height: 100px !important;
+        max-width: 100px !important;
+        object-fit: cover !important;
+        border-radius: 10px !important;
+        margin: 0 auto !important;
+        display: block !important;
+    }
+
+    /* Opciones de edición de avatar compactadas */
+    .avatar-edit-options {
+        width: 100% !important;
+        margin-top: 0.2rem !important;
+    }
+
+    /* Columna de Información estirada al ancho completo */
+    .detail-info-column {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Reducir márgenes del título del personaje */
+    .detail-info-column h3 {
+        font-size: 1.15rem !important;
+        margin-top: 0 !important;
+        margin-bottom: 0.4rem !important;
+        padding-bottom: 0.4rem !important;
+        text-align: center !important;
+    }
+
+    /* Espaciado ultra-compacto para los grupos de campos */
+    .detail-info-column .form-group {
+        margin-bottom: 0.35rem !important;
+        width: 100% !important;
+    }
+
+    /* Estilizar las etiquetas de los campos */
+    .detail-info-column label {
+        font-size: 0.75rem !important;
+        font-weight: bold !important;
+        margin-bottom: 0.1rem !important;
+        display: block !important;
+    }
+
+    /* Achicar la altura de los inputs para que no requieran scroll al editar */
+    .form-control-detail {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0.35rem !important;
+        font-size: 0.85rem !important;
+        height: 28px !important; /* Altura optimizada para que todo quepa en la pantalla */
+        border-radius: 4px !important;
+    }
+
+    /* Ajustar botones de la vista fija (como el botón azul 'Editar') */
+    .detail-info-column button,
+    .detail-info-column .btn-secondary {
+        width: 100% !important;
+        margin-top: 0.4rem !important;
+        padding: 0.45rem !important;
+        font-size: 0.85rem !important;
+        height: 32px !important;
+    }
+
+    /* ----------------------------------------------------------------------
+       REGLA DE CONTROL: Mantiene ocultos los botones que tengan display:none
+       desde JS, evitando que el !important previo los fuerce a aparecer.
+       ---------------------------------------------------------------------- */
+    .detail-info-column button[style*="display: none"],
+    .detail-info-column button[style*="display: none;"] {
+        display: none !important;
+    }
+
+    /* Contenedor de botones de acción en modo edición (Guardar y Cancelar) */
+    .form-actions-detail, 
+    .detail-info-column form + div {
+        display: flex !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+        margin-top: 0.4rem !important;
+    }
+
+    /* Repartir el ancho a partes iguales entre Guardar y Cancelar sólo cuando se activen */
+    .detail-info-column button[type="submit"],
+    .detail-info-column button[onclick*="cancelCharacterEdit"] {
+        flex: 1 !important;
+        margin-top: 0 !important;
     }
 }
